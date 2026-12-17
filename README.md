@@ -12,7 +12,8 @@ In order to send drain and (un)cordon commands tasks need to be delegated to a k
 ---
 kubeadm_upgrade_kubernetes_version: v1.30.3
 kubeadm_upgrade_skip_phases: [] # phases that should be skipped
-kubeadm_upgrade_retries: 3 # retries of failed kubeadm and kubectl commands, 30s apart
+kubeadm_upgrade_retries: 3 # retries of failed kubeadm and kubectl commands
+kubeadm_upgrade_retry_delay: 30 # seconds between retries
 ```
 
 ## Example Playbook

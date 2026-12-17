@@ -10,7 +10,7 @@
   changed_when: false
   until: kubernetes_node_versions.rc == 0
   retries: "{{ kubeadm_upgrade_retries }}"
-  delay: 30
+  delay: "{{ kubeadm_upgrade_retry_delay }}"
 
 - name: Check if upgrade needs planning
   ansible.builtin.set_fact:
@@ -26,7 +26,7 @@
   changed_when: kubeadm_upgrade_plan.rc == 0
   until: kubeadm_upgrade_plan.rc == 0
   retries: "{{ kubeadm_upgrade_retries }}"
-  delay: 30
+  delay: "{{ kubeadm_upgrade_retry_delay }}"
 
 - name: Upgrade first node
   when: initial_upgrade
@@ -41,7 +41,7 @@
   changed_when: kubeadm_upgrade_apply.rc == 0
   until: kubeadm_upgrade_apply.rc == 0
   retries: "{{ kubeadm_upgrade_retries }}"
-  delay: 30
+  delay: "{{ kubeadm_upgrade_retry_delay }}"
 
 - name: Upgrade node
   when: not initial_upgrade
@@ -55,4 +55,4 @@
   changed_when: kubeadm_upgrade_node.rc == 0
   until: kubeadm_upgrade_node.rc == 0
   retries: "{{ kubeadm_upgrade_retries }}"
-  delay: 30
+  delay: "{{ kubeadm_upgrade_retry_delay }}"
