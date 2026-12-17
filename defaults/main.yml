@@ -3,3 +3,4 @@ kubeadm_upgrade_kubernetes_version: v1.38.0 # renovate: datasource=github-tags d
 kubeadm_upgrade_skip_phases: [] # phases that should be skipped
 kubeadm_upgrade_retries: 3 # retries of failed kubeadm and kubectl commands
 kubeadm_upgrade_retry_delay: 30 # seconds between retries
+kubeadm_upgrade_marker_path: /etc/kubernetes/kubeadm-upgrade-version # holds the version kubeadm last upgraded the node to

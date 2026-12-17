@@ -1,20 +1,23 @@
 # code: language=ansible
 ---
-- name: Get node version list
+# Kubelet versions follow whatever kubelet package is installed; kubeadm-config holds the version
+# the control plane was last upgraded to (see README requirements).
+- name: Get cluster configuration
   become: true
   ansible.builtin.command:
     cmd: >-
-      kubectl get nodes -o=jsonpath='{.items[*].status.nodeInfo.kubeletVersion}'
-  register: kubernetes_node_versions
+      kubectl -n kube-system get configmap kubeadm-config
+        -o jsonpath='{.data.ClusterConfiguration}'
+  register: kubeadm_cluster_configuration
   delegate_to: "{{ groups['kubernetes_control_plane'][0] }}"
   changed_when: false
-  until: kubernetes_node_versions.rc == 0
+  until: kubeadm_cluster_configuration.rc == 0
   retries: "{{ kubeadm_upgrade_retries }}"
   delay: "{{ kubeadm_upgrade_retry_delay }}"
 
 - name: Check if upgrade needs planning
   ansible.builtin.set_fact:
-    initial_upgrade: "{{ kubeadm_upgrade_kubernetes_version not in kubernetes_node_versions.stdout }}"
+    initial_upgrade: "{{ (kubeadm_cluster_configuration.stdout | from_yaml).kubernetesVersion != kubeadm_upgrade_kubernetes_version }}"
 
 - name: Plan upgrade
   when: initial_upgrade
@@ -56,3 +59,12 @@
   until: kubeadm_upgrade_node.rc == 0
   retries: "{{ kubeadm_upgrade_retries }}"
   delay: "{{ kubeadm_upgrade_retry_delay }}"
+
+- name: Write upgrade marker
+  become: true
+  ansible.builtin.copy:
+    content: "{{ kubeadm_upgrade_kubernetes_version }}\n"
+    dest: "{{ kubeadm_upgrade_marker_path }}"
+    owner: root
+    group: root
+    mode: "0644"

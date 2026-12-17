@@ -1,0 +1,35 @@
+# code: language=ansible
+---
+# kubeletVersion alone changes whenever the kubelet package is replaced; the marker is written
+# only after kubeadm upgraded the node, so a node counts as upgraded only when both match.
+- name: Get current kubelet version
+  become: true
+  ansible.builtin.command:
+    cmd: >-
+      kubectl get node {{ kubernetes_node_name | default(inventory_hostname) }}
+        -o jsonpath='{ .status.nodeInfo.kubeletVersion }'
+  register: __kubeadm_upgrade_kubelet_version
+  delegate_to: "{{ groups['kubernetes_control_plane'][0] }}"
+  changed_when: false
+  until: __kubeadm_upgrade_kubelet_version.rc == 0
+  retries: "{{ kubeadm_upgrade_retries }}"
+  delay: "{{ kubeadm_upgrade_retry_delay }}"
+
+- name: Check upgrade marker
+  become: true
+  ansible.builtin.stat:
+    path: "{{ kubeadm_upgrade_marker_path }}"
+  register: __kubeadm_upgrade_marker_stat
+
+- name: Read upgrade marker
+  when: __kubeadm_upgrade_marker_stat.stat.exists
+  become: true
+  ansible.builtin.slurp:
+    src: "{{ kubeadm_upgrade_marker_path }}"
+  register: __kubeadm_upgrade_marker
+
+- name: Set upgrade required
+  ansible.builtin.set_fact:
+    kubeadm_upgrade_required: >-
+      {{ __kubeadm_upgrade_kubelet_version.stdout != kubeadm_upgrade_kubernetes_version
+         or (__kubeadm_upgrade_marker.content | default('') | b64decode | trim) != kubeadm_upgrade_kubernetes_version }}
