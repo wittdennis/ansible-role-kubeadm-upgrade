@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [1.4.0](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/compare/0b1be62de3114419d136b321fa36cd17b2af60e8..1.4.0) - 2026-12-17
+#### Features
+- make retry delay configurable - ([0b1be62](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/commit/0b1be62de3114419d136b321fa36cd17b2af60e8)) - wittdennis-hermes[bot]
+
+- - -
+
 ## [1.3.3](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/compare/58685c1b221bd2f9cd0e34e495b8b1f49ca4434b..1.3.3) - 2026-12-17
 #### Bug Fixes
 - retry failed upgrade commands - ([fd18e65](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/commit/fd18e65a1e9b4936b61b386d92495be252c0c4ca)) - wittdennis-hermes[bot]
