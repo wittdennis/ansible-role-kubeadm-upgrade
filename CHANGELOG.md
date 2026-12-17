@@ -2,6 +2,22 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [1.3.3](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/compare/58685c1b221bd2f9cd0e34e495b8b1f49ca4434b..1.3.3) - 2026-12-17
+#### Bug Fixes
+- retry failed upgrade commands - ([fd18e65](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/commit/fd18e65a1e9b4936b61b386d92495be252c0c4ca)) - wittdennis-hermes[bot]
+#### Continuous Integration
+- (**deps**) update wittdennis/pipelines action to v2.0.82 - ([b9f4ef6](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/commit/b9f4ef6147a4f224708661737e8610d508c5c0a3)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.81 - ([4071273](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/commit/4071273ad9e8f35b67d3807157c412c982bf7d4d)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.80 - ([6673052](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/commit/6673052beac966e90e20a186783f415cae6f4a6e)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.79 - ([991bd49](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/commit/991bd49c0f6f17040f1eefff24f4493531396a25)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.78 - ([d609b5d](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/commit/d609b5de647f9e169c0b708e2a630e82fad42534)) - wittdennis-renovate[bot]
+- (**deps**) update wittdennis/pipelines action to v2.0.77 - ([58685c1](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/commit/58685c1b221bd2f9cd0e34e495b8b1f49ca4434b)) - wittdennis-renovate[bot]
+#### Miscellaneous Chores
+- (**deps**) update dependency kubernetes/kubernetes to v1.38.0 - ([ce0d7a1](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/commit/ce0d7a17f2bff57c99c86a8fd67a5393dcf5ae1c)) - wittdennis-renovate[bot]
+- (**deps**) update dependency kubernetes/kubernetes to v1.37.4 - ([a8764c6](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/commit/a8764c62bd8ac92a741040d7709852cb8d7e44f0)) - wittdennis-renovate[bot]
+
+- - -
+
 ## [1.3.2](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/compare/f7f76dc19dcf01fae0605a567af152ca8795c5e4..1.3.2) - 2026-11-26
 #### Bug Fixes
 - set become for tasks that need it - ([f7f76dc](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/commit/f7f76dc19dcf01fae0605a567af152ca8795c5e4)) - Dennis Witt
