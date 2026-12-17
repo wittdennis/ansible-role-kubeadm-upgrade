@@ -7,8 +7,10 @@
       kubectl get nodes -o=jsonpath='{.items[*].status.nodeInfo.kubeletVersion}'
   register: kubernetes_node_versions
   delegate_to: "{{ groups['kubernetes_control_plane'][0] }}"
-  failed_when: false
   changed_when: false
+  until: kubernetes_node_versions.rc == 0
+  retries: "{{ kubeadm_upgrade_retries }}"
+  delay: 30
 
 - name: Check if upgrade needs planning
   ansible.builtin.set_fact:
@@ -22,6 +24,9 @@
       kubeadm upgrade plan
   register: kubeadm_upgrade_plan
   changed_when: kubeadm_upgrade_plan.rc == 0
+  until: kubeadm_upgrade_plan.rc == 0
+  retries: "{{ kubeadm_upgrade_retries }}"
+  delay: 30
 
 - name: Upgrade first node
   when: initial_upgrade
@@ -34,6 +39,9 @@
       {{ kubeadm_upgrade_kubernetes_version }}
   register: kubeadm_upgrade_apply
   changed_when: kubeadm_upgrade_apply.rc == 0
+  until: kubeadm_upgrade_apply.rc == 0
+  retries: "{{ kubeadm_upgrade_retries }}"
+  delay: 30
 
 - name: Upgrade node
   when: not initial_upgrade
@@ -45,3 +53,6 @@
       {{ kubeadm_upgrade_skip_phases | ternary('--skip-phases=', '') }}{{ kubeadm_upgrade_skip_phases | ternary(kubeadm_upgrade_skip_phases | join(','), '') }}
   register: kubeadm_upgrade_node
   changed_when: kubeadm_upgrade_node.rc == 0
+  until: kubeadm_upgrade_node.rc == 0
+  retries: "{{ kubeadm_upgrade_retries }}"
+  delay: 30
