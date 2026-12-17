@@ -1,4 +1,5 @@
 ---
 kubeadm_upgrade_kubernetes_version: v1.38.0 # renovate: datasource=github-tags depName=kubernetes/kubernetes versioning=semver
 kubeadm_upgrade_skip_phases: [] # phases that should be skipped
-kubeadm_upgrade_retries: 3 # retries of failed kubeadm and kubectl commands, 30s apart
+kubeadm_upgrade_retries: 3 # retries of failed kubeadm and kubectl commands
+kubeadm_upgrade_retry_delay: 30 # seconds between retries
