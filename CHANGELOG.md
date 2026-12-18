@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [1.5.0](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/compare/2876c975a6d006a655bd7777ea6a3daa7cee15d1..1.5.0) - 2026-12-18
+#### Features
+- detect nodes whose kubelet changed without kubeadm upgrade - ([2876c97](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/commit/2876c975a6d006a655bd7777ea6a3daa7cee15d1)) - hermes-bot
+
+- - -
+
 ## [1.4.0](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/compare/0b1be62de3114419d136b321fa36cd17b2af60e8..1.4.0) - 2026-12-17
 #### Features
 - make retry delay configurable - ([0b1be62](https://github.com/wittdennis/ansible-role-kubeadm-upgrade/commit/0b1be62de3114419d136b321fa36cd17b2af60e8)) - wittdennis-hermes[bot]
